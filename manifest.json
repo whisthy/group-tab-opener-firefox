@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "Group Tab Opener",
+  "version": "1.0.0",
+  "description": "Open website profiles in background tabs, with per-site mute settings.",
+  "permissions": ["tabs", "storage"],
+  "action": {
+    "default_title": "Group Tab Opener",
+    "default_popup": "popup.html"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "csoportos-lapnyito@example.local",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}

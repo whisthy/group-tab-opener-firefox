@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Group Tab Opener – Settings</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg:#fff; --fg:#222; --muted:#555; --border:#ccc;
+      --input-bg:#fff; --input-fg:#222;
+      --btn-bg:#f4f4f4; --btn-fg:#222; --btn-hover:#e9e9e9;
+      --card-bg:#fff;
+    }
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --bg:#1e1e1e; --fg:#e8e8e8; --muted:#aaa; --border:#555;
+      --input-bg:#2a2a2a; --input-fg:#e8e8e8;
+      --btn-bg:#333; --btn-fg:#e8e8e8; --btn-hover:#3d3d3d;
+      --card-bg:#252525;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]):not([data-theme="dark"]) {
+        color-scheme: dark;
+        --bg:#1e1e1e; --fg:#e8e8e8; --muted:#aaa; --border:#555;
+        --input-bg:#2a2a2a; --input-fg:#e8e8e8;
+        --btn-bg:#333; --btn-fg:#e8e8e8; --btn-hover:#3d3d3d;
+        --card-bg:#252525;
+      }
+    }
+    body{font:15px system-ui,sans-serif;max-width:900px;margin:28px auto;padding:0 18px;background:var(--bg);color:var(--fg)}
+    h1{font-size:24px}h2{font-size:19px;margin-top:28px}
+    input[type=text],input[type=url],select{padding:8px;max-width:100%;box-sizing:border-box;
+      background:var(--input-bg);color:var(--input-fg);border:1px solid var(--border);border-radius:4px}
+    button{padding:7px 11px;cursor:pointer;margin:3px;background:var(--btn-bg);color:var(--btn-fg);
+      border:1px solid var(--border);border-radius:4px}
+    button:hover:not(:disabled){background:var(--btn-hover)}
+    button:disabled{opacity:.55;cursor:not-allowed}
+    .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin:8px 0}
+    .site{border:1px solid var(--border);border-radius:8px;padding:10px;margin:8px 0;background:var(--card-bg)}
+    .site-main{display:grid;grid-template-columns:minmax(130px,1fr) minmax(220px,2fr) auto;gap:8px;align-items:center}
+    .site label{white-space:nowrap}
+    .muted{color:var(--muted);font-size:13px}
+    #profileName{width:min(360px,100%)}#siteName{width:min(220px,100%)}#siteUrl{width:min(420px,100%)}
+    footer{margin-top:40px;padding-top:16px;border-top:1px solid var(--border);
+      font-size:13px;color:var(--muted);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+    footer a{color:inherit}
+    @media(max-width:620px){.site-main{grid-template-columns:1fr}.site-main input{width:100%}}
+  </style>
+</head>
+<body>
+  <h1 data-i18n="optTitle">Group Tab Opener – Settings</h1>
+  <p class="muted" data-i18n="optIntro">Profiles and sites are stored locally in Firefox.</p>
+
+  <h2 data-i18n="optPreferencesHeading">Appearance and language</h2>
+  <div class="row">
+    <label for="language" data-i18n="optLanguage">Language</label>
+    <select id="language">
+      <option value="auto" data-i18n="optAuto">Automatic</option>
+      <option value="en">English</option>
+      <option value="hu">Magyar</option>
+    </select>
+    <label for="theme" data-i18n="optTheme">Theme</label>
+    <select id="theme">
+      <option value="auto" data-i18n="optAuto">Automatic</option>
+      <option value="light" data-i18n="optThemeLight">Light</option>
+      <option value="dark" data-i18n="optThemeDark">Dark</option>
+    </select>
+  </div>
+
+  <h2 data-i18n="optProfiles">Profiles</h2>
+  <div class="row">
+    <select id="profiles" data-i18n-aria-label="optProfilesAria" aria-label="Profile to edit"></select>
+    <button id="profileUp" data-i18n="optUp">Up</button>
+    <button id="profileDown" data-i18n="optDown">Down</button>
+    <button id="rename" data-i18n="optRename">Rename</button>
+    <button id="deleteProfile" data-i18n="optDeleteProfile">Delete profile</button>
+  </div>
+  <div class="row">
+    <input id="profileName" type="text" data-i18n-placeholder="optNewProfilePlaceholder" maxlength="60">
+    <button id="addProfile" data-i18n="optAddProfile">New profile</button>
+  </div>
+
+  <h2 id="sitesHeading">Sites</h2>
+  <div id="sites"></div>
+  <h3 data-i18n="optAddSiteHeading">Add a site</h3>
+  <div class="row">
+    <input id="siteName" type="text" data-i18n-placeholder="optSiteName" maxlength="80">
+    <input id="siteUrl" type="url" data-i18n-placeholder="optSiteUrl">
+    <label><input id="siteMuted" type="checkbox"> <span data-i18n="optSiteMuted">Start muted</span></label>
+    <button id="addSite" data-i18n="optAddSiteButton">Add</button>
+  </div>
+  <p id="status" class="muted" role="status"></p>
+
+    <footer>
+    <span id="footerVersion"></span>
+    <span aria-hidden="true">·</span>
+    <a id="footerGitHub" href="https://github.com/whisthy/group-tab-opener-firefox"
+       target="_blank" rel="noopener noreferrer">GitHub</a>
+  </footer>
+
+  <script src="common.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
